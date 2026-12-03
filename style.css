@@ -1,0 +1,88 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #fff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --line: #e3e5e8;
+  --primary: #2563eb;
+  --ok: #16a34a;
+  --ok-bg: #e8f7ee;
+  --bad: #dc2626;
+  --bad-bg: #fdecec;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  line-height: 1.6;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--card); border-bottom: 1px solid var(--line);
+  padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+}
+.topbar h1 { font-size: 18px; margin: 0; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+
+button {
+  font: inherit; cursor: pointer; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--card); padding: 6px 12px;
+}
+button:hover { border-color: #b8bcc2; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.danger { color: var(--bad); }
+.tab.active { background: var(--text); color: #fff; border-color: var(--text); }
+.badge { background: var(--primary); color: #fff; border-radius: 10px; padding: 0 7px; font-size: 12px; }
+.tab.active .badge { background: #fff; color: var(--text); }
+
+main { max-width: 920px; margin: 0 auto; padding: 16px 20px 60px; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.toolbar .muted { margin-right: auto; }
+#search-input { flex: 1 1 320px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+select { font: inherit; padding: 7px; border: 1px solid var(--line); border-radius: 6px; max-width: 280px; }
+.check { font-size: 14px; display: flex; align-items: center; gap: 4px; }
+
+.qlist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.qitem {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start;
+}
+.qitem.in-list { border-left: 4px solid var(--primary); }
+.qid { font-weight: bold; color: var(--muted); min-width: 48px; font-size: 14px; }
+.qtext { font-size: 15px; word-break: break-word; }
+.qtext img { height: 56px; float: left; margin: 0 10px 4px 0; }
+.qmeta { font-size: 12px; color: var(--muted); margin-top: 2px; clear: both; }
+.qans { color: var(--ok); font-weight: bold; }
+.wrong-tag { color: var(--bad); font-weight: bold; }
+mark { background: #fde68a; padding: 0 1px; }
+.qactions { display: flex; flex-direction: column; gap: 4px; }
+.more { text-align: center; padding: 8px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+.progress { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+.bar > div { height: 100%; background: var(--primary); }
+.stem { font-size: 18px; margin: 0 0 14px; }
+.quiz-img { max-height: 160px; display: block; margin: 0 0 14px; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  text-align: left; padding: 10px 14px; font-size: 16px; display: flex; gap: 8px;
+}
+.option .num { font-weight: bold; color: var(--muted); }
+.option.correct { background: var(--ok-bg); border-color: var(--ok); }
+.option.wrong { background: var(--bad-bg); border-color: var(--bad); }
+.feedback { margin-top: 14px; font-weight: bold; }
+.feedback.ok { color: var(--ok); }
+.feedback.bad { color: var(--bad); }
+.quiz-nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+.summary-num { font-size: 40px; font-weight: bold; margin: 6px 0; }
+.hint { font-size: 12px; color: var(--muted); margin-top: 10px; }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汽車筆試題庫練習</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>汽車筆試題庫練習</h1>
+    <nav>
+      <button class="tab active" data-view="search">搜尋題目</button>
+      <button class="tab" data-view="list">我的清單 <span id="list-count" class="badge">0</span></button>
+      <button class="tab" data-view="quiz">隨機練習</button>
+      <button class="tab" data-view="wrong">錯題紀錄</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-search" class="view">
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="輸入關鍵字，空白分隔可多個關鍵字（例：酒駕 罰鍰）" autofocus>
+        <select id="category-select"><option value="">全部分類</option></select>
+        <label class="check"><input id="image-only" type="checkbox"> 只看圖示題</label>
+      </div>
+      <div class="toolbar">
+        <span id="search-summary" class="muted"></span>
+        <button id="add-all-btn" class="primary">將搜尋結果全部加入清單</button>
+      </div>
+      <ol id="search-results" class="qlist"></ol>
+    </section>
+
+    <section id="view-list" class="view hidden">
+      <div class="toolbar">
+        <span id="list-summary" class="muted"></span>
+        <button id="start-quiz-btn" class="primary">打亂順序開始練習</button>
+        <button id="clear-list-btn" class="danger">清空清單</button>
+      </div>
+      <ol id="list-items" class="qlist"></ol>
+    </section>
+
+    <section id="view-quiz" class="view hidden">
+      <div id="quiz-area"></div>
+    </section>
+
+    <section id="view-wrong" class="view hidden">
+      <div class="toolbar">
+        <span id="wrong-summary" class="muted"></span>
+        <label class="check">錯誤次數
+          <select id="wrong-min">
+            <option value="1">≥ 1 次</option>
+            <option value="2">≥ 2 次</option>
+            <option value="3">≥ 3 次</option>
+            <option value="5">≥ 5 次</option>
+          </select>
+        </label>
+        <button id="practice-wrong-btn" class="primary">只練這些錯題</button>
+        <button id="add-wrong-btn">加入清單</button>
+        <button id="reset-wrong-btn" class="danger">清除錯題紀錄</button>
+      </div>
+      <ol id="wrong-items" class="qlist"></ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
