@@ -159,6 +159,68 @@ function renderList() {
     : `<li class="empty">清單是空的，先到「搜尋題目」加入題目吧</li>`;
 }
 
+// ---------- 匯出 / 匯入 ----------
+const EXPORT_VERSION = 1;
+
+function exportData() {
+  const payload = { app: "drive-license", version: EXPORT_VERSION, exportedAt: new Date().toISOString(), list: state.list, stats: state.stats };
+  const blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `drive-license-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/** 只保留題庫中存在的題號 */
+function validIds(values) {
+  return [...new Set(values.map(Number).filter((id) => Number.isInteger(id) && byId.has(id)))];
+}
+
+function validStats(raw) {
+  if (!raw || typeof raw !== "object") return {};
+  return Object.fromEntries(
+    Object.entries(raw)
+      .filter(([id, s]) => byId.has(Number(id)) && s && Number.isInteger(s.wrong) && Number.isInteger(s.total) && s.wrong >= 0 && s.total >= s.wrong)
+      .map(([id, s]) => [id, { wrong: s.wrong, total: s.total }]),
+  );
+}
+
+/** 錯題紀錄合併：同一題取作答次數較多的那份 */
+function mergeStats(current, incoming) {
+  const merged = { ...current };
+  for (const [id, s] of Object.entries(incoming)) {
+    if (!merged[id] || s.total > merged[id].total) merged[id] = s;
+  }
+  return merged;
+}
+
+async function importFile(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    const ids = validIds(Array.isArray(data) ? data : data.list ?? []);
+    const stats = validStats(data.stats);
+    const added = addToList(ids);
+    const statCount = Object.keys(stats).length;
+    if (statCount) setState({ stats: mergeStats(state.stats, stats) });
+    alert(`匯入完成：清單新增 ${added} 題（檔案內共 ${ids.length} 題），合併 ${statCount} 題作答紀錄`);
+  } catch (err) {
+    console.error("匯入失敗", err);
+    alert("匯入失敗：檔案不是有效的匯出檔（JSON）。");
+  }
+  RENDERERS[currentView]();
+}
+
+function importPastedIds() {
+  const text = prompt("貼上題號（以空白、逗號或換行分隔），例如：1, 22, 546");
+  if (!text) return;
+  const ids = validIds(text.match(/\d+/g) ?? []);
+  if (!ids.length) { alert("沒有找到有效的題號（1～" + questions.length + "）"); return; }
+  const added = addToList(ids);
+  alert(`清單新增 ${added} 題（有效題號 ${ids.length} 個，重複的不會重複加入）`);
+  renderList();
+}
+
 function renderBadge() {
   $("#list-count").textContent = state.list.length;
 }
@@ -333,6 +395,14 @@ function bindEvents() {
     alert(`已加入 ${added} 題（重複的題目不會重複加入）`);
   });
   $("#start-quiz-btn").addEventListener("click", () => startQuiz());
+  $("#export-btn").addEventListener("click", exportData);
+  $("#import-btn").addEventListener("click", () => $("#import-file").click());
+  $("#import-file").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (file) importFile(file);
+  });
+  $("#paste-ids-btn").addEventListener("click", importPastedIds);
   $("#clear-list-btn").addEventListener("click", () => {
     if (confirm("確定要清空清單嗎？（錯題紀錄不受影響）")) { setState({ list: [] }); renderList(); }
   });
